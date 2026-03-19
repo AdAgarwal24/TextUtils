@@ -1,128 +1,123 @@
-import React, {useState} from "react";
 
-export default function About() {
-    // its js so we are defining like js object
-    const [myStyle, setMyStyle] = useState({
-        backgroundColor: "white",
-        color: "black"
-    });
-    const [btnText, setBtnText] = useState("Enable Dark mode");
-    const toggleStyle = () => {
-        if (myStyle.color === "white") {
-            setMyStyle({
-                backgroundColor: "white",
-                color: "black",
-                border: "2px dotted black"
-            });
-            setBtnText("Enable Dark mode");
-        } else {
-            setMyStyle({
-                backgroundColor: "black",
-                color: "white",
-               border: "2px solid white"
-            });
-            setBtnText("Enable Light mode");
-        }
-    }
+import React from "react";
+
+export default function About(props) {
+
+  // Main container style
+  const myStyle = {
+    color: props.mode === "dark" ? "white" : "black",
+    backgroundColor: props.mode === "dark" ? "#042743" : "white",
+    padding: "20px"
+  };
+//   const arrowStyle = {
+//   filter: props.mode === "dark" ? "invert(1)" : "invert(0)"
+// }
+
+  // // Different accordion item styles
+  // const item1Style = {
+  //   backgroundColor: props.mode === "dark" ? "#F5F5F5" : "#e3f2fd",
+  //   color: props.mode === "dark" ? "white" : "black"
+  // };
+
+  // const item2Style = {
+  //   backgroundColor: props.mode === "dark" ? "#F5F5F5" : "#d1e7dd",
+  //   color: props.mode === "dark" ? "white" : "black"
+  // };
+
+  // const item3Style = {
+  //   backgroundColor: props.mode === "dark" ? "#F5F5F5" : "#fff3cd",
+  //   color: props.mode === "dark" ? "white" : "black"
+  // };
+  const itemStyle = {
+  backgroundColor: props.mode === "dark" ? "#042743" : "#F5F5F5",
+  color: props.mode === "dark" ? "white" : "black"
+};
+
   return (
     <div className="container" style={myStyle}>
-      <h1>About Us</h1>
+      <h1 className="my-3">About Us</h1>
+
       <div className="accordion" id="accordionExample">
-        <div className="accordion-item">
+
+        {/* Item 1 */}
+        <div className="accordion-item " style={itemStyle}>
           <h2 className="accordion-header">
             <button
-              className="accordion-button"
+              className="accordion-button collapsed"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#collapseOne"
-              aria-expanded="true"
-              aria-controls="collapseOne"
-              style={myStyle}
+              style={itemStyle}
             >
-              Accordion Item #1
+              Analyze Your Text
             </button>
           </h2>
+
           <div
             id="collapseOne"
-            className="accordion-collapse collapse show"
+            className="accordion-collapse collapse"
             data-bs-parent="#accordionExample"
           >
             <div className="accordion-body" style={myStyle}>
-              <strong>This is the first item’s accordion body.</strong> It is
-              shown by default, until the collapse plugin adds the appropriate
-              classes that we use to style each element. These classes control
-              the overall appearance, as well as the showing and hiding via CSS
-              transitions. You can modify any of this with custom CSS or
-              overriding our default variables. It’s also worth noting that just
-              about any HTML can go within the <code>.accordion-body</code>,
-              though the transition does limit overflow.
+              TextUtils gives you a way to analyze your text quickly and efficiently.
+              Be it word count, character count or text manipulation.
             </div>
           </div>
         </div>
-        <div className="accordion-item">
+
+        {/* Item 2 */}
+        <div className="accordion-item" style={itemStyle}>
           <h2 className="accordion-header">
             <button
               className="accordion-button collapsed"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#collapseTwo"
-              aria-expanded="false"
-              aria-controls="collapseTwo"
-              style={myStyle}
+              style={itemStyle}
             >
-              Accordion Item #2
+              Free To Use
             </button>
           </h2>
+
           <div
             id="collapseTwo"
             className="accordion-collapse collapse"
             data-bs-parent="#accordionExample"
           >
             <div className="accordion-body" style={myStyle}>
-              <strong>This is the second item’s accordion body.</strong> It is
-              hidden by default, until the collapse plugin adds the appropriate
-              classes that we use to style each element. These classes control
-              the overall appearance, as well as the showing and hiding via CSS
-              transitions. You can modify any of this with custom CSS or
-              overriding our default variables. It’s also worth noting that just
-              about any HTML can go within the <code>.accordion-body</code>,
-              though the transition does limit overflow.
+              TextUtils is a free character counter tool that provides
+              instant character count and word count statistics for a given text.
             </div>
           </div>
         </div>
-        <div className="accordion-item">
+
+        {/* Item 3 */}
+        <div className="accordion-item" style={itemStyle}>
           <h2 className="accordion-header">
             <button
               className="accordion-button collapsed"
               type="button"
               data-bs-toggle="collapse"
               data-bs-target="#collapseThree"
-              aria-expanded="false"
-              aria-controls="collapseThree"
-              style={myStyle}
+              style={itemStyle}
             >
-              Accordion Item #3
+              Browser Compatible
             </button>
           </h2>
+
           <div
             id="collapseThree"
             className="accordion-collapse collapse"
             data-bs-parent="#accordionExample"
           >
             <div className="accordion-body" style={myStyle}>
-              <strong>This is the third item’s accordion body.</strong> It is
-              hidden by default, until the collapse plugin adds the appropriate
-              classes that we use to style each element. These classes control
-              the overall appearance, as well as the showing and hiding via CSS
-              transitions. You can modify any of this with custom CSS or
-              overriding our default variables. It’s also worth noting that just
-              about any HTML can go within the <code>.accordion-body</code>,
-              though the transition does limit overflow.
+              This word counter software works in any web browser
+              such as Chrome, Firefox, Edge and Safari.
             </div>
           </div>
         </div>
+
       </div>
-       <button type="button" className="btn btn-secondary my-2" onClick={toggleStyle}>{btnText}</button>
     </div>
   );
 }
