@@ -28,7 +28,7 @@ function App() {
       setMode('dark');
       document.body.style.backgroundColor = '#042743';
       showAlert("Dark mode has been enabled", "success");
-      document.title = 'TextUtils - Dark Mode';
+      // document.title = 'TextUtils - Dark Mode';
       // setInterval(() => {
       //   document.title = 'TextUtils is Amazing Mode';
       // }, 2000);
@@ -39,7 +39,7 @@ function App() {
       setMode('light');
       document.body.style.backgroundColor = 'white';
       showAlert("Light mode has been enabled", "success");
-      document.title = 'TextUtils - Light Mode';
+      // document.title = 'TextUtils - Light Mode';
     }
   };
   // const[redMode, setRedMode] = useState('light'); // Whether red mode is enabled or not
@@ -92,7 +92,7 @@ function App() {
                 <TextForm
                   mode={mode}
                   showAlert={showAlert}
-                  heading="Enter The Text to Analyze Below :"
+                  heading="Try TextUtils - Word counter, Character Counter, Remove extra spaces, Knows the Pronunciation :"
                 />
               }
             />

@@ -7,11 +7,12 @@ function Alerts(props) {
         return lower.charAt(0).toUpperCase()+lower.slice(1);
     }
   return (
-    //props.alert &&  is used to check if the alert is not null and then it will display the alert message and type of alert in the alert box. The alert box will be displayed only when the alert is not null. The alert box will be dismissed when the close button is clicked. 
+    <div style={{height: '50px'}}>
+    {//props.alert &&  is used to check if the alert is not null and then it will display the alert message and type of alert in the alert box. The alert box will be displayed only when the alert is not null. The alert box will be dismissed when the close button is clicked. 
     // The alert box will be displayed for 1.5 seconds and then it will be dismissed automatically.
     props.alert &&  <div className={`alert alert-${props.alert.type} alert-dismissible fade show`} role="alert">
     <strong>{capitalize(props.alert.type)}</strong> : {props.alert.msg}
-  
+  </div>}
     </div>
 
   )
